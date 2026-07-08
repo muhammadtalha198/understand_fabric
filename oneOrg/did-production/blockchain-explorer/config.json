@@ -1,0 +1,19 @@
+{
+  "network-configs": {
+    "test-network": {
+      "name": "DID Local/Test Network",
+      "profile": "./connection-profile/test-network.json",
+      "enableAuthentication": false,
+      "bootMode": "ALL",
+      "noOfBlocks": 0
+    },
+    "server-network": {
+      "name": "DID Server (Docker stack)",
+      "profile": "./connection-profile/server-network.json",
+      "enableAuthentication": false,
+      "bootMode": "ALL",
+      "noOfBlocks": 0
+    }
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,9 @@
+{
+  "passportNumber": "AB1234567",
+  "type": "P",
+  "nationality": "British",
+  "issuingCountry": "UK",
+  "issuingDate": "2018-01-01",
+  "expiryDate": "2028-01-01",
+  "valid": true
+}

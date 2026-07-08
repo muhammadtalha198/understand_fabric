@@ -1,0 +1,154 @@
+# Enterprise consortium channel: DID platform + One Main Boulevard (1MB)
+# Used by: did-production/enterprise/scripts/createEnterpriseChannel.sh
+#
+# MSP paths are resolved at configtxgen time — enroll 1mb-node identities first.
+
+---
+Organizations:
+  - &DidOrderer
+    Name: DidOrderer
+    ID: DidOrderer
+    MSPDir: ../../organizations/ordererOrganizations/example.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('DidOrderer.member')"
+      Writers:
+        Type: Signature
+        Rule: "OR('DidOrderer.member')"
+      Admins:
+        Type: Signature
+        Rule: "OR('DidOrderer.admin')"
+    OrdererEndpoints:
+      - didorderer.example.com:7050
+
+  - &didOrg
+    Name: DidMSP
+    ID: DidMSP
+    MSPDir: ../../organizations/peerOrganizations/didorg.example.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('DidMSP.admin', 'DidMSP.peer', 'DidMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('DidMSP.admin', 'DidMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('DidMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('DidMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.didorg.example.com
+        Port: 7051
+
+  - &oneMbOrg
+    Name: OneMbMSP
+    ID: OneMbMSP
+    MSPDir: ../../../1mb-node/organizations/peerOrganizations/1mborg.example.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('OneMbMSP.admin', 'OneMbMSP.peer', 'OneMbMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('OneMbMSP.admin', 'OneMbMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('OneMbMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('OneMbMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.1mborg.example.com
+        Port: 7051
+
+Capabilities:
+  Channel: &ChannelCapabilities
+    V2_0: true
+  Orderer: &OrdererCapabilities
+    V2_0: true
+  Application: &ApplicationCapabilities
+    V2_5: true
+
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    LifecycleEndorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+    Endorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+  Capabilities:
+    <<: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+  Addresses:
+    - didorderer.example.com:7050
+  BatchTimeout: 2s
+  BatchSize:
+    MaxMessageCount: 500
+    AbsoluteMaxBytes: 10 MB
+    PreferredMaxBytes: 2 MB
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    BlockValidation:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+
+Channel: &ChannelDefaults
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+  Capabilities:
+    <<: *ChannelCapabilities
+
+Profiles:
+  # Dedicated 2-org channel: platform + 1MB enterprise tenant.
+  Business1MbChannel:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      OrdererType: etcdraft
+      EtcdRaft:
+        Consenters:
+          - Host: didorderer.example.com
+            Port: 7050
+            ClientTLSCert: ../../organizations/ordererOrganizations/example.com/orderers/didorderer.example.com/tls/server.crt
+            ServerTLSCert: ../../organizations/ordererOrganizations/example.com/orderers/didorderer.example.com/tls/server.crt
+      Organizations:
+        - *DidOrderer
+      Capabilities: *OrdererCapabilities
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *didOrg
+        - *oneMbOrg
+      Capabilities: *ApplicationCapabilities

@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Member",
+    "membershipId": "MEM-001",
+    "organization": "Example Society",
+    "startDate": "2021-01-01",
+    "issuingCountry": "UK",
+    "expiryDate": "2026-01-01",
+    "membershipLevel": "standard",
+    "valid": true
+  }
+]

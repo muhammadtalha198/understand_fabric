@@ -1,0 +1,10 @@
+[
+  {
+    "certificateName": "Example Certificate",
+    "instituteName": "Example Institute",
+    "issuedDate": "2020-01-15",
+    "expiryDate": "2025-01-15",
+    "country": "UK",
+    "language": "en"
+  }
+]

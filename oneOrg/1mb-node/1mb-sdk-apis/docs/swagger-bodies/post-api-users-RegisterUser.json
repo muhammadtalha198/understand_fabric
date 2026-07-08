@@ -1,0 +1,10 @@
+{
+  "id": "user-internal-001",
+  "did": "did:example:123456789abcdefghi",
+  "userNameFirstName": "Ada",
+  "userNameLastName": "Lovelace",
+  "email": "ada@example.com",
+  "phoneNumber": "+15551234567",
+  "nationalId": "NID-123456",
+  "walletPublicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...\n-----END PUBLIC KEY-----"
+}

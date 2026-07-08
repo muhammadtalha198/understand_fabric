@@ -1,0 +1,4 @@
+.env
+.local.env
+connection-profile/test-network.json
+connection-profile/server-network.json

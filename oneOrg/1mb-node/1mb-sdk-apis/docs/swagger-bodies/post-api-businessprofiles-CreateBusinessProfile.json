@@ -1,0 +1,53 @@
+{
+  "docType": "businessProfile",
+  "businessID": "biz-001",
+  "userDID": "did:example:123456789abcdefghi",
+  "businessIdentity": {
+    "country": "UK",
+    "state": "England",
+    "city": "London",
+    "businessType": "LLC",
+    "businessName": "Example Analytics Ltd",
+    "businessLogo": "https://example.com/logo.png",
+    "addressLine1": "10 Fleet Street",
+    "addressLine2": "Suite 100",
+    "postalCode": "EC4Y 1AA",
+    "officeType": "HQ",
+    "coordinates": "51.5115,-0.1059"
+  },
+  "categories": {
+    "businessIntroduction": "We build analytical tools.",
+    "selectedCategories": [
+      "Technology"
+    ],
+    "selectedSubCategories": [
+      "Software"
+    ]
+  },
+  "legalRegistration": {
+    "registrationCertificateNo": "REG-778899",
+    "issueDate": "2022-03-01",
+    "status": "active",
+    "documentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ownershipControl": [
+    {
+      "fullName": "Jane Owner",
+      "cnicNumber": "CNIC-112233",
+      "ownershipPct": "60",
+      "contactNumber": "+447700900123",
+      "emailAddress": "jane@example.com"
+    }
+  ],
+  "documents": {
+    "items": [
+      {
+        "documentName": "Certificate of incorporation",
+        "documentHash": "d4735e3a265e16eee03f59718b9b6d71930bbda1891a79f63f194013ba752217"
+      }
+    ]
+  },
+  "createdAt": "2025-05-01T10:00:00Z",
+  "updatedAt": "2025-05-01T10:00:00Z",
+  "version": 1
+}

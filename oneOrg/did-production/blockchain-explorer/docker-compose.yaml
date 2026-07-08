@@ -1,0 +1,58 @@
+# Prefer starting Explorer from repo root: compose/docker-compose.yaml (same network as blockchain-api).
+# This file uses an external Docker network; FABRIC_NETWORK_NAME must match your Fabric stack's NETWORK_NAME.
+services:
+  explorerdb:
+    image: ghcr.io/hyperledger-labs/explorer-db:latest
+    container_name: explorerdb
+    environment:
+      - DATABASE_DATABASE=${EXPLORER_DB_NAME}
+      - DATABASE_USERNAME=${EXPLORER_DB_USER}
+      - DATABASE_PASSWD=${EXPLORER_DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${EXPLORER_DB_USER} -d ${EXPLORER_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - explorerdb_data:/var/lib/postgresql/data
+    networks:
+      - explorer_net
+
+  explorer:
+    image: ghcr.io/hyperledger-labs/explorer:latest
+    container_name: explorer
+    depends_on:
+      explorerdb:
+        condition: service_healthy
+    environment:
+      - DATABASE_HOST=explorerdb
+      - DATABASE_DATABASE=${EXPLORER_DB_NAME}
+      - DATABASE_USERNAME=${EXPLORER_DB_USER}
+      - DATABASE_PASSWD=${EXPLORER_DB_PASSWORD}
+      - LOG_LEVEL_APP=info
+      - LOG_LEVEL_DB=info
+      - LOG_LEVEL_CONSOLE=info
+      - DISCOVERY_AS_LOCALHOST=${DISCOVERY_AS_LOCALHOST}
+      - EXPLORER_CONFIG_FILE_PATH=/opt/explorer/app/platform/fabric/config.json
+      - EXPLORER_PROFILE_DIR_PATH=/opt/explorer/app/platform/fabric/connection-profile
+      - FABRIC_CRYPTO_PATH=/tmp/crypto
+      - PORT=${EXPLORER_UI_PORT}
+    volumes:
+      - ./config.json:/opt/explorer/app/platform/fabric/config.json:ro
+      - ./connection-profile:/opt/explorer/app/platform/fabric/connection-profile:ro
+      - ../organizations:/tmp/crypto:ro
+      - explorer_wallet:/opt/explorer/wallet
+    ports:
+      - "${EXPLORER_UI_PORT}:${EXPLORER_UI_PORT}"
+    networks:
+      - explorer_net
+    restart: unless-stopped
+
+volumes:
+  explorerdb_data:
+  explorer_wallet:
+
+networks:
+  explorer_net:
+    external: true
+    name: ${FABRIC_NETWORK_NAME}

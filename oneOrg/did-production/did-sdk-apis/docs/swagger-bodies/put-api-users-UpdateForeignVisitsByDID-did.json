@@ -1,0 +1,11 @@
+[
+  {
+    "organizationName": "Example Corp",
+    "designation": "Visitor",
+    "dateFrom": "2023-06-01",
+    "dateTo": "2023-06-14",
+    "country": "US",
+    "city": "New York",
+    "purposeOfVisit": "Conference"
+  }
+]

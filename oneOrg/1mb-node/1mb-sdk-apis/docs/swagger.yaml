@@ -1,0 +1,1320 @@
+basePath: /
+definitions:
+  models.AdditionalDocuments:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.BusinessDocument'
+        type: array
+    type: object
+  models.BasicInfo:
+    properties:
+      dateOfBirth:
+        type: string
+      fatherHusbandName:
+        type: string
+      firstName:
+        type: string
+      gender:
+        type: string
+      lastName:
+        type: string
+      maritalStatus:
+        type: string
+      middleName:
+        type: string
+      nationalId:
+        type: string
+      nationality:
+        type: string
+      placeOfBirth:
+        type: string
+      suffix:
+        type: string
+    type: object
+  models.BusinessDocument:
+    properties:
+      documentHash:
+        type: string
+      documentName:
+        type: string
+    type: object
+  models.BusinessIdentity:
+    properties:
+      addressLine1:
+        type: string
+      addressLine2:
+        type: string
+      businessLogo:
+        type: string
+      businessName:
+        type: string
+      businessType:
+        type: string
+      city:
+        type: string
+      coordinates:
+        type: string
+      country:
+        type: string
+      officeType:
+        type: string
+      postalCode:
+        type: string
+      state:
+        type: string
+    type: object
+  models.BusinessProfile:
+    properties:
+      businessID:
+        type: string
+      businessIdentity:
+        $ref: '#/definitions/models.BusinessIdentity'
+      categories:
+        $ref: '#/definitions/models.CategoriesSection'
+      createdAt:
+        type: string
+      docType:
+        type: string
+      documents:
+        $ref: '#/definitions/models.AdditionalDocuments'
+      legalRegistration:
+        $ref: '#/definitions/models.LegalRegistration'
+      ownershipControl:
+        items:
+          $ref: '#/definitions/models.OwnerShareholder'
+        type: array
+      updatedAt:
+        type: string
+      userDID:
+        type: string
+      version:
+        type: integer
+    type: object
+  models.CategoriesSection:
+    properties:
+      businessIntroduction:
+        type: string
+      selectedCategories:
+        items:
+          type: string
+        type: array
+      selectedSubCategories:
+        items:
+          type: string
+        type: array
+    type: object
+  models.Certification:
+    properties:
+      certificateName:
+        type: string
+      country:
+        type: string
+      expiryDate:
+        type: string
+      instituteName:
+        type: string
+      issuedDate:
+        type: string
+      language:
+        type: string
+    type: object
+  models.ContactInfo:
+    properties:
+      emails:
+        items:
+          type: string
+        type: array
+      phoneNumbers:
+        items:
+          type: string
+        type: array
+      websites:
+        items:
+          type: string
+        type: array
+    type: object
+  models.DocumentHashUpsertRequest:
+    properties:
+      documentHash:
+        type: string
+      documentId:
+        type: string
+    required:
+    - documentHash
+    - documentId
+    type: object
+  models.Education:
+    properties:
+      degree:
+        type: string
+      fieldOfStudy:
+        type: string
+      graduationYear:
+        type: string
+      schoolUniversity:
+        type: string
+    type: object
+  models.Experience:
+    properties:
+      companyName:
+        type: string
+      country:
+        type: string
+      currentlyWorking:
+        type: boolean
+      endingSalary:
+        type: string
+      jobPosition:
+        type: string
+      keyResponsibilities:
+        type: string
+      startMonth:
+        type: string
+      startYear:
+        type: string
+      startingSalary:
+        type: string
+    type: object
+  models.ForeignVisit:
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      dateFrom:
+        type: string
+      dateTo:
+        type: string
+      designation:
+        type: string
+      organizationName:
+        type: string
+      purposeOfVisit:
+        type: string
+    type: object
+  models.LegalRegistration:
+    properties:
+      documentHash:
+        type: string
+      issueDate:
+        type: string
+      registrationCertificateNo:
+        type: string
+      status:
+        type: string
+    type: object
+  models.Membership:
+    properties:
+      expiryDate:
+        type: string
+      issuingCountry:
+        type: string
+      membershipId:
+        type: string
+      membershipLevel:
+        type: string
+      organization:
+        type: string
+      startDate:
+        type: string
+      title:
+        type: string
+      valid:
+        type: boolean
+    type: object
+  models.OwnerShareholder:
+    properties:
+      cnicNumber:
+        type: string
+      contactNumber:
+        type: string
+      emailAddress:
+        type: string
+      fullName:
+        type: string
+      ownershipPct:
+        type: string
+    type: object
+  models.Passport:
+    properties:
+      expiryDate:
+        type: string
+      issuingCountry:
+        type: string
+      issuingDate:
+        type: string
+      nationality:
+        type: string
+      passportNumber:
+        type: string
+      type:
+        type: string
+      valid:
+        type: boolean
+    type: object
+  models.RegisterUserRequest:
+    properties:
+      did:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      nationalId:
+        type: string
+      phoneNumber:
+        type: string
+      userNameFirstName:
+        type: string
+      userNameLastName:
+        type: string
+      walletPublicKey:
+        type: string
+    required:
+    - did
+    - email
+    - id
+    - nationalId
+    - phoneNumber
+    - userNameFirstName
+    - userNameLastName
+    - walletPublicKey
+    type: object
+  models.ResidenceInfo:
+    properties:
+      currentAddress:
+        type: string
+      currentCity:
+        type: string
+      currentCountry:
+        type: string
+      currentState:
+        type: string
+      permanentAddress:
+        type: string
+      permanentCity:
+        type: string
+      permanentCountry:
+        type: string
+      permanentState:
+        type: string
+    type: object
+  models.UpdateUserRequest:
+    properties:
+      basicInfo:
+        $ref: '#/definitions/models.BasicInfo'
+      certifications:
+        items:
+          $ref: '#/definitions/models.Certification'
+        type: array
+      contactInfo:
+        $ref: '#/definitions/models.ContactInfo'
+      educations:
+        items:
+          $ref: '#/definitions/models.Education'
+        type: array
+      experiences:
+        items:
+          $ref: '#/definitions/models.Experience'
+        type: array
+      foreignVisits:
+        items:
+          $ref: '#/definitions/models.ForeignVisit'
+        type: array
+      memberships:
+        items:
+          $ref: '#/definitions/models.Membership'
+        type: array
+      passport:
+        $ref: '#/definitions/models.Passport'
+      residenceInfo:
+        $ref: '#/definitions/models.ResidenceInfo'
+      visas:
+        items:
+          $ref: '#/definitions/models.Visa'
+        type: array
+    type: object
+  models.Visa:
+    properties:
+      country:
+        type: string
+      dateOfExpiry:
+        type: string
+      dateOfIssue:
+        type: string
+      expired:
+        type: boolean
+      issuingCountry:
+        type: string
+      passportNumber:
+        type: string
+      visaNumber:
+        type: string
+      visaType:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: DID platform REST APIs backed by Hyperledger Fabric.
+  title: DID SDK APIs
+  version: "1.0"
+paths:
+  /api/businessprofiles/CreateBusinessProfile:
+    post:
+      consumes:
+      - application/json
+      description: Create a business profile for a user DID.
+      parameters:
+      - description: Business profile payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BusinessProfile'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Create business profile
+      tags:
+      - business-profiles
+  /api/businessprofiles/DeleteBusinessProfile/{businessID}/{userDID}:
+    delete:
+      description: Delete a business profile by business ID and user DID.
+      parameters:
+      - description: Business ID
+        in: path
+        name: businessID
+        required: true
+        type: string
+      - description: User DID
+        in: path
+        name: userDID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete business profile
+      tags:
+      - business-profiles
+  /api/businessprofiles/GetBusinessProfile/{businessID}/{userDID}:
+    get:
+      description: Get a business profile by business ID and user DID.
+      parameters:
+      - description: Business ID
+        in: path
+        name: businessID
+        required: true
+        type: string
+      - description: User DID
+        in: path
+        name: userDID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get business profile
+      tags:
+      - business-profiles
+  /api/businessprofiles/GetBusinessesByUserDID/{userDID}:
+    get:
+      description: Get all business profiles associated with one user DID.
+      parameters:
+      - description: User DID
+        in: path
+        name: userDID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: List businesses by user DID
+      tags:
+      - business-profiles
+  /api/businessprofiles/RepairUserBusinessIndex/{userDID}:
+    post:
+      description: Rebuilds UserBusinessIndex from actual profile records for the
+        given user DID.
+      parameters:
+      - description: User DID
+        in: path
+        name: userDID
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Repair business index for user DID
+      tags:
+      - business-profiles
+  /api/businessprofiles/UpdateBusinessProfile/{businessID}/{userDID}:
+    put:
+      consumes:
+      - application/json
+      description: Update a business profile by business ID and user DID.
+      parameters:
+      - description: Business ID
+        in: path
+        name: businessID
+        required: true
+        type: string
+      - description: User DID
+        in: path
+        name: userDID
+        required: true
+        type: string
+      - description: Business profile payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BusinessProfile'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update business profile
+      tags:
+      - business-profiles
+  /api/events/WaitTxEvent/{txId}:
+    get:
+      description: Wait for a chaincode event matching the provided transaction ID.
+      parameters:
+      - description: Transaction ID
+        in: path
+        name: txId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "504":
+          description: Gateway Timeout
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Wait for transaction event
+      tags:
+      - events
+  /api/users/AddOrUpdateDocumentHashByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Add or update one document hash entry for a DID user.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Document hash payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.DocumentHashUpsertRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Add or update document hash by DID
+      tags:
+      - users
+  /api/users/DeleteDocumentHashByDID/{did}:
+    delete:
+      description: Delete a single document hash entry (documentId key) for a DID
+        user.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Document ID key to remove
+        in: query
+        name: documentId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete document hash by document ID
+      tags:
+      - users
+  /api/users/DeleteUser/{did}:
+    delete:
+      description: Delete a DID user from blockchain.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Delete user by DID
+      tags:
+      - users
+  /api/users/GetDocumentHashByDID/{did}:
+    get:
+      description: Retrieve a single document hash entry for a DID user.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Document ID key to fetch
+        in: query
+        name: documentId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get document hash by document ID
+      tags:
+      - users
+  /api/users/GetUser/{did}:
+    get:
+      description: Retrieve a DID user from blockchain by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Get user by DID
+      tags:
+      - users
+  /api/users/RegisterUser:
+    post:
+      consumes:
+      - application/json
+      description: Register a DID user on blockchain.
+      parameters:
+      - description: Register payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.RegisterUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Register user
+      tags:
+      - users
+  /api/users/UpdateBasicInfoByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's basic profile section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Basic info payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.BasicInfo'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update basic info by DID
+      tags:
+      - users
+  /api/users/UpdateCertificationsByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's certifications section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Certifications payload
+        in: body
+        name: request
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/models.Certification'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update certifications by DID
+      tags:
+      - users
+  /api/users/UpdateContactInfoByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's contact info section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Contact info payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ContactInfo'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update contact info by DID
+      tags:
+      - users
+  /api/users/UpdateEducationsByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's educations section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Educations payload
+        in: body
+        name: request
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/models.Education'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update educations by DID
+      tags:
+      - users
+  /api/users/UpdateExperiencesByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's experiences section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Experiences payload
+        in: body
+        name: request
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/models.Experience'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update experiences by DID
+      tags:
+      - users
+  /api/users/UpdateForeignVisitsByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's foreign visits section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Foreign visits payload
+        in: body
+        name: request
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/models.ForeignVisit'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update foreign visits by DID
+      tags:
+      - users
+  /api/users/UpdateMembershipsByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's memberships section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Memberships payload
+        in: body
+        name: request
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/models.Membership'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update memberships by DID
+      tags:
+      - users
+  /api/users/UpdatePassportInfoByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's passport section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Passport payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.Passport'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update passport info by DID
+      tags:
+      - users
+  /api/users/UpdateResidenceInfoByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's residence info section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Residence info payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.ResidenceInfo'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update residence info by DID
+      tags:
+      - users
+  /api/users/UpdateUserProfile/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Update one or more DID profile sections for a user.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Expected version (must be positive integer)
+        in: query
+        name: version
+        required: true
+        type: integer
+      - description: Profile patch payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update user profile
+      tags:
+      - users
+  /api/users/UpdateVisasByDID/{did}:
+    put:
+      consumes:
+      - application/json
+      description: Replace the user's visas section by DID.
+      parameters:
+      - description: DID value
+        in: path
+        name: did
+        required: true
+        type: string
+      - description: Visas payload
+        in: body
+        name: request
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/models.Visa'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - ApiKeyAuth: []
+      summary: Update visas by DID
+      tags:
+      - users
+  /health:
+    get:
+      description: Basic liveness endpoint. Responds to GET and HEAD (HEAD is used
+        by
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Health check
+      tags:
+      - system
+    head:
+      description: Basic liveness endpoint. Responds to GET and HEAD (HEAD is used
+        by
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Health check
+      tags:
+      - system
+schemes:
+- http
+- https
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: X-API-Key
+    type: apiKey
+swagger: "2.0"

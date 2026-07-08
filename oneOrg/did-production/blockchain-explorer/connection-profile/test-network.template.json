@@ -1,0 +1,70 @@
+{
+  "name": "did-network",
+  "version": "1.0.0",
+  "client": {
+    "tlsEnable": true,
+    "adminCredential": {
+      "id": "exploreradmin",
+      "password": "exploreradminpw"
+    },
+    "enableAuthentication": false,
+    "organization": "DidMSP",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        },
+        "orderer": "300"
+      }
+    }
+  },
+  "channels": {
+    "didchannel": {
+      "peers": {
+        "peer0.didorg.example.com": {}
+      },
+      "connection": {
+        "timeout": {
+          "peer": {
+            "endorser": "300",
+            "eventHub": "300",
+            "eventReg": "300"
+          }
+        }
+      }
+    }
+  },
+  "organizations": {
+    "DidMSP": {
+      "mspid": "DidMSP",
+      "adminPrivateKey": {
+        "path": "/tmp/crypto/peerOrganizations/didorg.example.com/users/Admin@didorg.example.com/msp/keystore/__ORG1_ADMIN_KEY__"
+      },
+      "signedCert": {
+        "path": "/tmp/crypto/peerOrganizations/didorg.example.com/users/Admin@didorg.example.com/msp/signcerts/cert.pem"
+      },
+      "peers": [
+        "peer0.didorg.example.com"
+      ]
+    }
+  },
+  "peers": {
+    "peer0.didorg.example.com": {
+      "url": "grpcs://peer0.didorg.example.com:7051",
+      "tlsCACerts": {
+        "path": "/tmp/crypto/peerOrganizations/didorg.example.com/peers/peer0.didorg.example.com/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.didorg.example.com"
+      }
+    }
+  },
+  "orderers": {
+    "didorderer.example.com": {
+      "url": "grpcs://didorderer.example.com:7050",
+      "tlsCACerts": {
+        "path": "/tmp/crypto/ordererOrganizations/example.com/orderers/didorderer.example.com/tls/ca.crt"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "passportNumber": "AB1234567",
+    "visaNumber": "V-999",
+    "country": "US",
+    "issuingCountry": "US",
+    "visaType": "B1",
+    "dateOfIssue": "2023-01-01",
+    "dateOfExpiry": "2024-01-01",
+    "expired": false
+  }
+]

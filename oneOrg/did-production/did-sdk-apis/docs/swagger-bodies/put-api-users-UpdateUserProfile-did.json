@@ -1,0 +1,111 @@
+{
+  "basicInfo": {
+    "firstName": "Ada",
+    "middleName": "",
+    "lastName": "Lovelace",
+    "suffix": "",
+    "fatherHusbandName": "",
+    "placeOfBirth": "London",
+    "dateOfBirth": "1815-12-10",
+    "gender": "female",
+    "maritalStatus": "single",
+    "nationality": "British",
+    "nationalId": "NID-123456"
+  },
+  "residenceInfo": {
+    "currentCountry": "UK",
+    "currentState": "England",
+    "currentCity": "London",
+    "currentAddress": "1 Example Street",
+    "permanentCountry": "UK",
+    "permanentState": "England",
+    "permanentCity": "London",
+    "permanentAddress": "1 Example Street"
+  },
+  "contactInfo": {
+    "phoneNumbers": [
+      "+15551234567"
+    ],
+    "websites": [
+      "https://example.com"
+    ],
+    "emails": [
+      "ada@example.com"
+    ]
+  },
+  "educations": [
+    {
+      "schoolUniversity": "Example University",
+      "degree": "BSc",
+      "fieldOfStudy": "Mathematics",
+      "graduationYear": "1838"
+    }
+  ],
+  "experiences": [
+    {
+      "companyName": "Analytical Engines Ltd",
+      "jobPosition": "Researcher",
+      "country": "UK",
+      "currentlyWorking": false,
+      "startMonth": "01",
+      "startYear": "1840",
+      "startingSalary": "",
+      "endingSalary": "",
+      "keyResponsibilities": "Algorithm design"
+    }
+  ],
+  "certifications": [
+    {
+      "certificateName": "Example Certificate",
+      "instituteName": "Example Institute",
+      "issuedDate": "2020-01-15",
+      "expiryDate": "2025-01-15",
+      "country": "UK",
+      "language": "en"
+    }
+  ],
+  "memberships": [
+    {
+      "title": "Member",
+      "membershipId": "MEM-001",
+      "organization": "Example Society",
+      "startDate": "2021-01-01",
+      "issuingCountry": "UK",
+      "expiryDate": "2026-01-01",
+      "membershipLevel": "standard",
+      "valid": true
+    }
+  ],
+  "passport": {
+    "passportNumber": "AB1234567",
+    "type": "P",
+    "nationality": "British",
+    "issuingCountry": "UK",
+    "issuingDate": "2018-01-01",
+    "expiryDate": "2028-01-01",
+    "valid": true
+  },
+  "visas": [
+    {
+      "passportNumber": "AB1234567",
+      "visaNumber": "V-999",
+      "country": "US",
+      "issuingCountry": "US",
+      "visaType": "B1",
+      "dateOfIssue": "2023-01-01",
+      "dateOfExpiry": "2024-01-01",
+      "expired": false
+    }
+  ],
+  "foreignVisits": [
+    {
+      "organizationName": "Example Corp",
+      "designation": "Visitor",
+      "dateFrom": "2023-06-01",
+      "dateTo": "2023-06-14",
+      "country": "US",
+      "city": "New York",
+      "purposeOfVisit": "Conference"
+    }
+  ]
+}

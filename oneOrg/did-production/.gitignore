@@ -1,0 +1,27 @@
+# Secrets — NEVER commit
+.env
+.env.local
+
+# Generated crypto material (created by registerEnroll.sh on server)
+organizations/DidOrdereranizations/
+organizations/peerOrganizations/
+organizations/fabric-ca/didOrg/ca-cert.pem
+organizations/fabric-ca/didOrg/tls-cert.pem
+organizations/fabric-ca/didOrderer/ca-cert.pem
+organizations/fabric-ca/didOrderer/tls-cert.pem
+
+# Generated artifacts
+channel-artifacts/
+*.tar.gz
+log.txt
+anchor_update.err
+
+# Runtime
+backups/
+logs/
+
+# OS
+.DS_Store
+
+# Go build output
+did-sdk-apis/bin/
